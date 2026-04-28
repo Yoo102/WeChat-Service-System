@@ -1,0 +1,195 @@
+WeChat Service System - 项目结构
+================================
+
+wechat-service-system/
+├── README.md                          # 主项目文档
+├── LICENSE                            # MIT 许可证
+├── .gitignore                         # Git 忽略规则
+├── CHANGELOG.md                       # 变更记录
+│
+├── Wechat_service/                    # 微信服务子项目
+│   ├── README.md                      # 子项目说明
+│   ├── pyproject.toml                 # 项目配置
+│   ├── app/                           # 应用代码
+│   │   ├── api/                       # API 路由
+│   │   │   ├── router.py
+│   │   │   └── v1/
+│   │   │       ├── health.py
+│   │   │       ├── system.py
+│   │   │       ├── wechat_callback.py
+│   │   │       ├── wechat_menu.py
+│   │   │       ├── wechat_followers.py
+│   │   │       ├── wechat_tags.py
+│   │   │       ├── wechat_message.py
+│   │   │       ├── wechat_autoreply.py
+│   │   │       └── wechat_mass_messages.py
+│   │   ├── core/                      # 核心配置
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   ├── cache.py
+│   │   │   ├── logger.py
+│   │   │   └── security.py
+│   │   ├── models/                    # 数据库模型
+│   │   │   ├── follower.py
+│   │   │   ├── message_log.py
+│   │   │   └── tag.py
+│   │   ├── schemas/                   # 数据验证
+│   │   │   ├── menu.py
+│   │   │   ├── message.py
+│   │   │   ├── autoreply.py
+│   │   │   └── wechat.py
+│   │   ├── services/                  # 业务逻辑
+│   │   │   └── wechat/
+│   │   │       ├── token_service.py
+│   │   │       ├── menu_service.py
+│   │   │       ├── message_service.py
+│   │   │       ├── follower_service.py
+│   │   │       ├── tag_service.py
+│   │   │       ├── mass_message_service.py
+│   │   │       ├── autoreply_service.py
+│   │   │       └── sign_service.py
+│   │   ├── middleware/                # 中间件
+│   │   ├── repositories/              # 数据仓储层
+│   │   ├── tasks/                     # 异步任务
+│   │   ├── utils/                     # 工具函数
+│   │   └── main.py                    # 应用入口
+│   ├── configs/                       # 配置文件
+│   │   ├── .env.dev.example
+│   │   ├── .env.prod.example
+│   │   └── autoreply_rules.json
+│   ├── scripts/                       # 部署脚本
+│   │   ├── bootstrap_server.sh
+│   │   ├── deploy_release.sh
+│   │   ├── upload_release.sh
+│   │   ├── upload_release.ps1
+│   │   ├── wechat_service.service
+│   │   └── nginx.conf
+│   ├── docs/                          # 项目文档
+│   │   ├── api.md
+│   │   ├── API_QUICK_REFERENCE.md
+│   │   ├── changelog.md
+│   │   ├── security.md
+│   │   └── ...
+│   ├── tests/                         # 测试用例
+│   │   ├── test_health.py
+│   │   ├── test_infra.py
+│   │   ├── test_token_service.py
+│   │   └── ...
+│   └── requirements/                  # 依赖管理
+│       ├── base.txt
+│       ├── dev.txt
+│       └── prod.txt
+│
+├── usr_system/                        # 用户鉴权子项目
+│   ├── README.md                      # 子项目说明
+│   ├── requirements.txt               # 依赖管理
+│   ├── app.py                         # FastAPI 应用入口
+│   ├── routes.py                      # 用户管理路由
+│   ├── gateway.py                     # API 网关路由
+│   ├── auth.py                        # 认证逻辑
+│   ├── models.py                      # 数据库模型
+│   ├── schemas.py                     # 数据验证
+│   ├── database.py                    # 数据库连接
+│   ├── config.py                      # 配置管理
+│   ├── init_db.py                     # 数据库初始化
+│   ├── example_usage.py               # 使用示例
+│   ├── static/                        # Web 管理界面
+│   │   ├── index.html                 # 登录/注册页面
+│   │   ├── dashboard.html             # 管理控制台
+│   │   ├── css/style.css
+│   │   └── js/
+│   │       ├── auth.js
+│   │       └── dashboard.js
+│   ├── scripts/                       # 部署脚本
+│   │   ├── deploy.sh
+│   │   ├── quick_deploy.sh
+│   │   ├── usr_system.service
+│   │   └── nginx_default.conf
+│   └── .env.example                   # 环境变量模板
+│
+└── docs/                              # 主项目文档
+    ├── ARCHITECTURE.md                # 系统架构详解
+    ├── DEPLOYMENT.md                  # 部署指南
+    ├── DEVELOPMENT.md                 # 开发指南
+    └── CONTRIBUTING.md                # 贡献指南
+
+关键特性
+========
+
+✅ 完整的微信公众号管理功能
+✅ API Key 认证和授权系统
+✅ Web 管理界面
+✅ API 网关功能
+✅ IP 白名单限制
+✅ 规范的项目文档
+✅ 开源许可证
+✅ 贡献指南
+
+技术栈
+======
+
+后端框架: FastAPI 0.116+
+Web 服务器: Uvicorn 0.35+
+ORM: SQLAlchemy 2.0+
+数据库: MySQL 5.7+
+缓存: Redis 6.0+
+反向代理: Nginx
+应用服务器: Gunicorn
+服务管理: systemd
+
+文档
+====
+
+- README.md - 项目总览和快速开始
+- docs/ARCHITECTURE.md - 系统架构和设计
+- docs/DEPLOYMENT.md - 部署指南（本地和生产）
+- docs/DEVELOPMENT.md - 开发指南和代码规范
+- docs/CONTRIBUTING.md - 贡献指南和提交规范
+- Wechat_service/README.md - 微信服务模块说明
+- usr_system/README.md - 鉴权系统模块说明
+
+快速开始
+========
+
+1. 克隆项目
+   git clone https://github.com/yourusername/wechat-service-system.git
+
+2. 创建虚拟环境
+   python -m venv .venv
+   source .venv/bin/activate
+
+3. 安装依赖
+   cd Wechat_service && pip install -r requirements/dev.txt
+   cd ../usr_system && pip install -r requirements.txt
+
+4. 配置环境变量
+   cp Wechat_service/configs/.env.dev.example Wechat_service/.env
+   cp usr_system/.env.example usr_system/.env
+
+5. 初始化数据库
+   mysql -u root -p -e "CREATE DATABASE wechat_service CHARACTER SET utf8mb4;"
+   cd usr_system && python init_db.py
+
+6. 启动服务
+   # 终端 1
+   cd Wechat_service && uvicorn app.main:app --reload
+
+   # 终端 2
+   cd usr_system && python app.py
+
+7. 访问应用
+   - Wechat_service: http://localhost:8000/docs
+   - usr_system: http://localhost:8001/docs
+   - 管理界面: http://localhost:8001/
+
+许可证
+======
+
+MIT License - 详见 LICENSE 文件
+
+贡献
+====
+
+欢迎所有形式的贡献！详见 docs/CONTRIBUTING.md
+
+最后更新: 2026-04-26

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理控制台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-content">
+            <h2>用户管理系统</h2>
+            <div class="nav-right">
+                <span id="currentUser"></span>
+                <button onclick="logout()" class="btn btn-secondary">退出</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- 用户信息卡片 -->
+            <div class="card">
+                <h3>我的信息</h3>
+                <div id="userInfo"></div>
+                <div class="api-key-section">
+                    <label>我的API Key:</label>
+                    <div class="api-key-display">
+                        <input type="text" id="apiKeyDisplay" readonly>
+                        <button onclick="copyApiKey()" class="btn btn-small">复制</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 管理员功能区 -->
+            <div id="adminSection" style="display: none;">
+                <div class="card">
+                    <h3>创建新用户</h3>
+                    <form id="createUserForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>用户名</label>
+                                <input type="text" id="newUsername" required>
+                            </div>
+                            <div class="form-group">
+                                <label>密码</label>
+                                <input type="password" id="newPassword" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>IP白名单（可选）</label>
+                                <input type="text" id="newIpWhitelist" placeholder="192.168.1.100,192.168.1.101">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="newEnableIpWhitelist">
+                                    启用IP白名单
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="newIsAdmin">
+                                    管理员权限
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">创建用户</button>
+                        <div id="createMessage" class="message"></div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>用户列表</h3>
+                        <button onclick="loadUsers()" class="btn btn-small">刷新</button>
+                    </div>
+                    <div id="usersList"></div>
+                </div>
+
+                <!-- 网关路由管理 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>网关路由管理</h3>
+                        <div style="display:flex;gap:8px;">
+                            <button onclick="discoverRoutes()" class="btn btn-small btn-primary">从后端发现路由</button>
+                            <button onclick="loadRoutes()" class="btn btn-small">刷新</button>
+                        </div>
+                    </div>
+                    <p style="color:#666;margin-bottom:10px;font-size:14px;">默认策略：所有路径需要鉴权。将"需要鉴权"设为否可将该路径加入白名单免鉴权。</p>
+                    <div id="routeMessage" class="message"></div>
+                    <div id="routesList"></div>
+                </div>
+
+                <!-- 手动添加路由 -->
+                <div class="card">
+                    <h3>手动添加路由规则</h3>
+                    <form id="createRouteForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>路径</label>
+                                <input type="text" id="newRoutePath" placeholder="/api/v1/users" required>
+                            </div>
+                            <div class="form-group">
+                                <label>HTTP方法</label>
+                                <select id="newRouteMethod" style="width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:6px;font-size:14px;">
+                                    <option value="*">全部 (*)</option>
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                    <option value="PUT">PUT</option>
+                                    <option value="DELETE">DELETE</option>
+                                    <option value="PATCH">PATCH</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>描述（可选）</label>
+                                <input type="text" id="newRouteDescription" placeholder="接口描述">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="newRouteRequireAuth" checked>
+                                    需要鉴权
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加规则</button>
+                        <div id="createRouteMessage" class="message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑用户模态框 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h3>编辑用户</h3>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="editUsername" readonly>
+                </div>
+                <div class="form-group">
+                    <label>新密码（留空则不修改）</label>
+                    <input type="password" id="editPassword">
+                </div>
+                <div class="form-group">
+                    <label>IP白名单</label>
+                    <input type="text" id="editIpWhitelist">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editEnableIpWhitelist">
+                        启用IP白名单
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editIsActive">
+                        启用账户
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">保存</button>
+                <button type="button" onclick="closeEditModal()" class="btn btn-secondary">取消</button>
+                <div id="editMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

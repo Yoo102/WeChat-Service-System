@@ -1,0 +1,10 @@
+{
+  "subscribe": {
+    "enabled": true,
+    "message": "感谢关注！我们会为您提供最新的资讯和服务。"
+  },
+  "default": {
+    "enabled": true,
+    "message": "您好，我们已收到您的消息，会尽快回复。"
+  }
+}
